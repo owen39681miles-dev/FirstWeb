@@ -1,0 +1,314 @@
+import React, { useState } from 'react';
+import { ChevronDown, Phone, Mail, MessageCircle, Car, Palette, MapPin, Menu, X } from 'lucide-react';
+
+const App = () => {
+  const [selectedModel, setSelectedModel] = useState('ghost');
+  const [selectedExteriorColor, setSelectedExteriorColor] = useState('black');
+  const [selectedInteriorColor, setSelectedInteriorColor] = useState('black');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const models = {
+    ghost: {
+      name: 'Ghost',
+      variants: ['Ghost', 'Ghost Black Badge', 'Ghost Black Badge Series II', 'Ghost Extended'],
+      image: 'https://placehold.co/800x500/2c2c2c/ffffff?text=Rolls-Royce+Ghost',
+      description: 'The Ghost represents the most successful model in Rolls-Royce\'s history, combining powerful performance with peerless luxury.'
+    },
+    cullinan: {
+      name: 'Cullinan',
+      variants: ['Cullinan', 'Cullinan Black Badge', 'Cullinan Black Badge Series II'],
+      image: 'https://placehold.co/800x500/1a1a1a/ffffff?text=Rolls-Royce+Cullinan',
+      description: 'The first SUV from Rolls-Royce, the Cullinan redefines luxury travel with its commanding presence and peerless comfort.'
+    },
+    phantom: {
+      name: 'Phantom',
+      variants: ['Phantom VII', 'Phantom VIII', 'Phantom Coupe Aviator', 'Phantom Coupe'],
+      image: 'https://placehold.co/800x500/0a0a0a/ffffff?text=Rolls-Royce+Phantom',
+      description: 'The Phantom is the pinnacle of Rolls-Royce\'s excellence, representing the ultimate in luxury and craftsmanship.'
+    },
+    wraith: {
+      name: 'Wraith',
+      variants: ['Wraith Black Badge'],
+      image: 'https://placehold.co/800x500/330000/ffffff?text=Rolls-Royce+Wraith',
+      description: 'The Wraith is a powerful, contemporary interpretation of a luxury GT, designed for the modern connoisseur.'
+    },
+    dawn: {
+      name: 'Dawn',
+      variants: ['Dawn Black Badge'],
+      image: 'https://placehold.co/800x500/003366/ffffff?text=Rolls-Royce+Dawn',
+      description: 'The Dawn is the most luxurious open-top experience in the world, combining elegance with open-air freedom.'
+    }
+  };
+
+  const exteriorColors = [
+    { name: 'Black', value: 'black', hex: '#000000' },
+    { name: 'White', value: 'white', hex: '#ffffff' },
+    { name: 'Blue', value: 'blue', hex: '#003366' },
+    { name: 'Silver', value: 'silver', hex: '#c0c0c0' },
+    { name: 'Red', value: 'red', hex: '#8B0000' },
+    { name: 'Green', value: 'green', hex: '#006400' }
+  ];
+
+  const interiorColors = [
+    { name: 'Black', value: 'black', hex: '#000000' },
+    { name: 'Beige', value: 'beige', hex: '#f5f5dc' },
+    { name: 'Brown', value: 'brown', hex: '#8B4513' },
+    { name: 'Cream', value: 'cream', hex: '#fffdd0' },
+    { name: 'Burgundy', value: 'burgundy', hex: '#800020' },
+    { name: 'Navy', value: 'navy', hex: '#000080' }
+  ];
+
+  const currentModel = models[selectedModel];
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="bg-white shadow-sm sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center">
+              <div className="text-2xl font-bold text-gray-900">
+                Rolls-Royce
+              </div>
+              <span className="ml-2 text-sm text-gray-600">Malaysia</span>
+            </div>
+            
+            <nav className="hidden md:flex space-x-8">
+              <a href="#" className="text-gray-700 hover:text-gray-900 font-medium">Models</a>
+              <a href="#" className="text-gray-700 hover:text-gray-900 font-medium">Experience</a>
+              <a href="#" className="text-gray-700 hover:text-gray-900 font-medium">About</a>
+              <a href="#" className="text-gray-700 hover:text-gray-900 font-medium">Contact</a>
+            </nav>
+
+            <button 
+              className="md:hidden"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-white border-t">
+            <div className="px-2 pt-2 pb-3 space-y-1">
+              <a href="#" className="block px-3 py-2 text-gray-700 hover:text-gray-900">Models</a>
+              <a href="#" className="block px-3 py-2 text-gray-700 hover:text-gray-900">Experience</a>
+              <a href="#" className="block px-3 py-2 text-gray-700 hover:text-gray-900">About</a>
+              <a href="#" className="block px-3 py-2 text-gray-700 hover:text-gray-900">Contact</a>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* Hero Section */}
+      <section className="bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-5xl md:text-7xl font-bold mb-6">
+            Rolls-Royce
+          </h1>
+          <p className="text-xl md:text-2xl text-gray-300 mb-8">
+            Bespoke luxury crafted to perfection
+          </p>
+          <div className="flex justify-center space-x-4">
+            <button className="bg-white text-gray-900 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+              Explore Models
+            </button>
+            <button className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-gray-900 transition-colors">
+              Book Appointment
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Model Selection */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-center mb-12">Select Your Model</h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {Object.entries(models).map(([key, model]) => (
+              <div
+                key={key}
+                className={`p-6 rounded-xl cursor-pointer transition-all ${
+                  selectedModel === key
+                    ? 'bg-gray-100 border-2 border-gray-900'
+                    : 'bg-gray-50 hover:bg-gray-100 border-2 border-transparent'
+                }`}
+                onClick={() => setSelectedModel(key)}
+              >
+                <h3 className="text-2xl font-bold mb-4">{model.name}</h3>
+                <p className="text-gray-600 mb-4">{model.description}</p>
+                <div className="space-y-2">
+                  {model.variants.map((variant, index) => (
+                    <div key={index} className="text-sm text-gray-700">
+                      • {variant}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Current Model Display */}
+          <div className="bg-gray-50 rounded-xl p-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              <div>
+                <img
+                  src={currentModel.image}
+                  alt={currentModel.name}
+                  className="w-full h-auto rounded-lg shadow-lg"
+                />
+              </div>
+              <div>
+                <h3 className="text-3xl font-bold mb-4">{currentModel.name}</h3>
+                <p className="text-gray-700 mb-6">{currentModel.description}</p>
+                
+                {/* Color Selection */}
+                <div className="space-y-6">
+                  {/* Exterior Color */}
+                  <div>
+                    <label className="block text-lg font-semibold mb-3 flex items-center">
+                      <Palette className="mr-2" size={20} />
+                      Exterior Color
+                    </label>
+                    <div className="flex flex-wrap gap-3">
+                      {exteriorColors.map((color) => (
+                        <button
+                          key={color.value}
+                          className={`w-12 h-12 rounded-full border-2 ${
+                            selectedExteriorColor === color.value
+                              ? 'border-gray-900 scale-110'
+                              : 'border-gray-300'
+                          }`}
+                          style={{ backgroundColor: color.hex }}
+                          onClick={() => setSelectedExteriorColor(color.value)}
+                          title={color.name}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Interior Color */}
+                  <div>
+                    <label className="block text-lg font-semibold mb-3 flex items-center">
+                      <Palette className="mr-2" size={20} />
+                      Interior Color
+                    </label>
+                    <div className="flex flex-wrap gap-3">
+                      {interiorColors.map((color) => (
+                        <button
+                          key={color.value}
+                          className={`w-12 h-12 rounded-full border-2 ${
+                            selectedInteriorColor === color.value
+                              ? 'border-gray-900 scale-110'
+                              : 'border-gray-300'
+                          }`}
+                          style={{ backgroundColor: color.hex }}
+                          onClick={() => setSelectedInteriorColor(color.value)}
+                          title={color.name}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="py-16 bg-gray-900 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl font-bold mb-8">Ready to Experience Luxury?</h2>
+          <p className="text-xl text-gray-300 mb-12">
+            Contact our specialists for more information and personalized consultation
+          </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-gray-800 p-8 rounded-xl">
+              <MessageCircle className="mx-auto mb-4" size={48} />
+              <h3 className="text-2xl font-bold mb-4">WhatsApp</h3>
+              <p className="text-gray-300 mb-4">Chat with our specialists</p>
+              <a
+                href="https://wa.me/60123456789"
+                className="inline-block bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors"
+              >
+                Chat Now
+              </a>
+            </div>
+            
+            <div className="bg-gray-800 p-8 rounded-xl">
+              <Mail className="mx-auto mb-4" size={48} />
+              <h3 className="text-2xl font-bold mb-4">Email</h3>
+              <p className="text-gray-300 mb-4">Send us your inquiry</p>
+              <a
+                href="mailto:info@rollsroycemalaysia.com"
+                className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+              >
+                Send Email
+              </a>
+            </div>
+            
+            <div className="bg-gray-800 p-8 rounded-xl">
+              <Phone className="mx-auto mb-4" size={48} />
+              <h3 className="text-2xl font-bold mb-4">Phone</h3>
+              <p className="text-gray-300 mb-4">Call our showroom</p>
+              <a
+                href="tel:+60312345678"
+                className="inline-block bg-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors"
+              >
+                Call Now
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-black text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+              <h3 className="text-2xl font-bold mb-4">Rolls-Royce</h3>
+              <p className="text-gray-400">Malaysia</p>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Models</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white">Ghost</a></li>
+                <li><a href="#" className="hover:text-white">Cullinan</a></li>
+                <li><a href="#" className="hover:text-white">Phantom</a></li>
+                <li><a href="#" className="hover:text-white">Wraith</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Services</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white">Showroom</a></li>
+                <li><a href="#" className="hover:text-white">Test Drive</a></li>
+                <li><a href="#" className="hover:text-white">Service</a></li>
+                <li><a href="#" className="hover:text-white">Parts</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Contact</h4>
+              <div className="space-y-2 text-gray-400">
+                <p><MapPin size={16} className="inline mr-2" /> Kuala Lumpur</p>
+                <p>+60 3-1234 5678</p>
+                <p>info@rollsroycemalaysia.com</p>
+              </div>
+            </div>
+          </div>
+          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2025 Rolls-Royce Motor Cars Malaysia. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
